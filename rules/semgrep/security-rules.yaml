@@ -1,0 +1,52 @@
+rules:
+  - id: python-sql-injection
+    pattern: |
+      $DB.execute($QUERY)
+    languages: [python]
+    severity: ERROR
+    message: "Potential SQL injection vulnerability. Use parameterized queries."
+    metadata:
+      category: security
+      cwe: "CWE-89"
+      owasp: "A03:2021"
+
+  - id: python-command-injection
+    pattern: |
+      os.system(...)
+    languages: [python]
+    severity: ERROR
+    message: "Potential command injection. Use subprocess with argument list."
+    metadata:
+      category: security
+      cwe: "CWE-78"
+
+  - id: hardcoded-secret
+    pattern-either:
+      - pattern: password = "..."
+      - pattern: api_key = "..."
+      - pattern: secret = "..."
+      - pattern: token = "..."
+    languages: [python, javascript, typescript]
+    severity: WARNING
+    message: "Hardcoded secret detected. Use environment variables."
+    metadata:
+      category: security
+      cwe: "CWE-798"
+
+  - id: weak-crypto-md5
+    pattern: hashlib.md5(...)
+    languages: [python]
+    severity: WARNING
+    message: "MD5 is cryptographically broken. Use SHA-256 or stronger."
+    metadata:
+      category: security
+      cwe: "CWE-327"
+
+  - id: javascript-eval
+    pattern: eval(...)
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: "Use of eval() is dangerous. Avoid if possible."
+    metadata:
+      category: security
+      cwe: "CWE-95"

@@ -1,0 +1,61 @@
+rules:
+  - id: a01-broken-access-control
+    title: "Broken Access Control"
+    description: "Missing authorization checks"
+    patterns:
+      - "route without @requires_auth"
+      - "endpoint without permission check"
+
+  - id: a02-cryptographic-failures
+    title: "Cryptographic Failures"
+    description: "Weak encryption or hashing"
+    patterns:
+      - "md5"
+      - "sha1"
+      - "DES"
+
+  - id: a03-injection
+    title: "Injection"
+    description: "SQL, NoSQL, OS command injection"
+    patterns:
+      - "execute(.*f\""
+      - "system(.*+"
+
+  - id: a04-insecure-design
+    title: "Insecure Design"
+    description: "Security design flaws"
+    patterns:
+      - "if authenticated == True"
+
+  - id: a05-security-misconfiguration
+    title: "Security Misconfiguration"
+    description: "Insecure default configs"
+    patterns:
+      - "debug=True"
+      - "CORS allow_origins=['*']"
+
+  - id: a06-vulnerable-components
+    title: "Vulnerable and Outdated Components"
+    description: "Using known vulnerable dependencies"
+
+  - id: a07-auth-failures
+    title: "Identification and Authentication Failures"
+    description: "Weak authentication"
+    patterns:
+      - "password without complexity check"
+
+  - id: a08-data-integrity-failures
+    title: "Software and Data Integrity Failures"
+    description: "Insecure deserialization"
+    patterns:
+      - "pickle.loads"
+
+  - id: a09-logging-failures
+    title: "Security Logging and Monitoring Failures"
+    description: "Insufficient logging"
+
+  - id: a10-ssrf
+    title: "Server-Side Request Forgery"
+    description: "Unvalidated external requests"
+    patterns:
+      - "requests.get(user_url)"

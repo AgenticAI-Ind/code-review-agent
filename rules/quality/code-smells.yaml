@@ -1,0 +1,57 @@
+rules:
+  - id: long-function
+    title: "Long Function"
+    description: "Function exceeds 50 lines"
+    threshold: 50
+    severity: medium
+
+  - id: high-complexity
+    title: "High Cyclomatic Complexity"
+    description: "Function complexity exceeds threshold"
+    threshold: 10
+    severity: high
+
+  - id: too-many-parameters
+    title: "Too Many Parameters"
+    description: "Function has more than 5 parameters"
+    threshold: 5
+    severity: low
+
+  - id: code-duplication
+    title: "Code Duplication"
+    description: "Duplicate code blocks detected"
+    threshold: 3
+    severity: medium
+
+  - id: magic-numbers
+    title: "Magic Numbers"
+    description: "Unexplained numeric literals"
+    severity: low
+
+  - id: long-line
+    title: "Long Line"
+    description: "Line exceeds 120 characters"
+    threshold: 120
+    severity: low
+
+  - id: nested-loops
+    title: "Deeply Nested Loops"
+    description: "Loops nested more than 3 levels"
+    threshold: 3
+    severity: medium
+
+  - id: god-class
+    title: "God Class"
+    description: "Class with too many responsibilities"
+    threshold: 20
+    severity: high
+
+  - id: dead-code
+    title: "Dead Code"
+    description: "Unreachable or unused code"
+    severity: medium
+
+  - id: missing-docstring
+    title: "Missing Documentation"
+    description: "Public function/class without docstring"
+    severity: low
