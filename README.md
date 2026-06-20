@@ -499,9 +499,9 @@ MIT License - see [LICENSE](LICENSE)
 
 ## Support
 
-- Documentation: [docs.useagenticai.in](https://docs.useagenticai.in)
+- Documentation: [useagenticai.in](https://useagenticai.in)
 - Issues: [GitHub Issues](https://github.com/AgenticAI-Ind/code-review-agent/issues)
-- Email: support@useagenticai.in
+- Email: info@useagenticai.in
 
 ---
 
